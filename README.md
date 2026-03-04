@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NurtureMeet
 
-## Getting Started
+> 幼师 AI 助手 - 帮助幼师整理和发送孩童照片、发送孩童观察叮嘱、回答父母问题
 
-First, run the development server:
+## 功能
+
+- **照片整理** - 上传照片，AI 智能识别、分类并生成温馨配文
+- **观察叮嘱** - 语音输入观察记录，AI 转录整理成结构化评语
+- **家长问答** - FAQ 快捷查询，AI 生成个性化回复建议
+
+## 技术栈
+
+- **前端**: Next.js 14 + React + TypeScript + Tailwind CSS
+- **AI**: OpenAI GPT-4.1 (多模态) + Whisper (语音)
+- **UI**: 自定义组件 (基于 shadcn/ui 设计)
+- **部署**: Vercel / Railway / 自托管
+
+## 开发
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# 安装依赖
+bun install
+
+# 复制环境变量
+cp .env.example .env.local
+
+# 编辑 .env.local，添加你的 OpenAI API Key
+# OPENAI_API_KEY=your_key_here
+
+# 启动开发服务器
+bun run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+访问 http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 部署
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Vercel
 
-## Learn More
+1. Fork 本项目
+2. 在 [Vercel](https://vercel.com) 导入项目
+3. 添加环境变量 `OPENAI_API_KEY`
+4. 部署完成
 
-To learn more about Next.js, take a look at the following resources:
+### 其他平台
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+支持任何托管 Next.js 的平台，确保设置 `OPENAI_API_KEY` 环境变量。
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 使用建议
 
-## Deploy on Vercel
+1. **照片整理** - 支持批量上传，建议一次上传 5-20 张照片
+2. **观察叮嘱** - 使用语音输入更高效，支持最长 60 秒
+3. **家长问答** - 将 `/qa` 页面添加到微信收藏，随时快速使用
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## License
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT

@@ -1,65 +1,102 @@
-import Image from "next/image";
+import Link from "next/link"
+import { Camera, Mic, MessageCircle } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardTitle } from "@/components/ui/card"
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-pink-50">
+      <header className="border-b border-orange-100 bg-white/80 backdrop-blur-sm sticky top-0 z-10">
+        <div className="container mx-auto px-4 py-4">
+          <div className="flex items-center gap-2">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-orange-400 to-pink-400 flex items-center justify-center">
+              <span className="text-white text-xl">🌱</span>
+            </div>
+            <h1 className="text-2xl font-bold bg-gradient-to-r from-orange-500 to-pink-500 bg-clip-text text-transparent">
+              NurtureMeet
+            </h1>
+          </div>
+          <p className="text-sm text-gray-500 mt-1 ml-12">幼师 AI 助手</p>
+        </div>
+      </header>
+
+      <main className="container mx-auto px-4 py-12">
+        <div className="text-center mb-12">
+          <h2 className="text-4xl font-bold text-gray-800 mb-4">
+            让每一次沟通都充满温度
+          </h2>
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            帮助幼师整理孩童照片、记录观察叮嘱、回答家长问题
+            <br />
+            用 AI 让家园沟通更高效、更有爱
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          <Link href="/photos" className="group">
+            <Card className="h-full hover:shadow-lg transition-all hover:-translate-y-1 cursor-pointer border-2 hover:border-orange-200">
+              <CardContent className="pt-6">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-400 to-orange-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                  <Camera className="w-7 h-7 text-white" />
+                </div>
+                <CardTitle className="text-xl mb-2">照片整理</CardTitle>
+                <p className="text-gray-600 text-sm">
+                  上传照片，AI 智能识别、分类并生成温馨配文
+                </p>
+                <div className="mt-4 text-orange-500 text-sm font-medium flex items-center gap-1">
+                  开始使用 <span className="group-hover:translate-x-1 transition-transform">→</span>
+                </div>
+              </CardContent>
+            </Card>
+          </Link>
+
+          <Link href="/observations" className="group">
+            <Card className="h-full hover:shadow-lg transition-all hover:-translate-y-1 cursor-pointer border-2 hover:border-pink-200">
+              <CardContent className="pt-6">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-pink-400 to-pink-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                  <Mic className="w-7 h-7 text-white" />
+                </div>
+                <CardTitle className="text-xl mb-2">观察叮嘱</CardTitle>
+                <p className="text-gray-600 text-sm">
+                  语音输入观察记录，AI 转录整理成结构化评语
+                </p>
+                <div className="mt-4 text-pink-500 text-sm font-medium flex items-center gap-1">
+                  开始使用 <span className="group-hover:translate-x-1 transition-transform">→</span>
+                </div>
+              </CardContent>
+            </Card>
+          </Link>
+
+          <Link href="/qa" className="group">
+            <Card className="h-full hover:shadow-lg transition-all hover:-translate-y-1 cursor-pointer border-2 hover:border-purple-200">
+              <CardContent className="pt-6">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-400 to-purple-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                  <MessageCircle className="w-7 h-7 text-white" />
+                </div>
+                <CardTitle className="text-xl mb-2">家长问答</CardTitle>
+                <p className="text-gray-600 text-sm">
+                  FAQ 快捷查询，AI 生成个性化回复建议
+                </p>
+                <div className="mt-4 text-purple-500 text-sm font-medium flex items-center gap-1">
+                  开始使用 <span className="group-hover:translate-x-1 transition-transform">→</span>
+                </div>
+              </CardContent>
+            </Card>
+          </Link>
+        </div>
+
+        <div className="mt-16 text-center">
+          <p className="text-gray-500 text-sm">
+            💡 提示：将 <code className="bg-gray-100 px-2 py-1 rounded">/qa</code> 页面添加到微信收藏，随时快速回答家长问题
+          </p>
         </div>
       </main>
+
+      <footer className="border-t border-gray-100 py-6 mt-12">
+        <div className="container mx-auto px-4 text-center text-gray-400 text-sm">
+          <p>NurtureMeet - 用 AI 让家园沟通更有温度 ❤️</p>
+        </div>
+      </footer>
     </div>
-  );
+  )
 }
